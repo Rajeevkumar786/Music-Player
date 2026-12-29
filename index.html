@@ -1,20 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie Search App</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>Movie Search App</h1>
-    <div class="search-container">
-      <input type="text" id="search" placeholder="Search for a movie...">
-      <button id="search-btn">Search</button>
+  <main class="player-shell">
+    <div class="cover-wrap" id="coverWrap">
+      <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+        <div class="vinyl-center">
+          <span>♪</span>
+        </div>
+      </div>
+      <div class="eq-bars" id="eqBars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
     </div>
-    <div id="movie-container" class="movie-container"></div>
-  </div>
+
+    <div class="track-info">
+      <h1 id="trackTitle">Midnight Breeze</h1>
+      <p id="trackArtist">Web Audio Synth · Built-in Track</p>
+    </div>
+
+    <div class="progress-area">
+      <input type="range" id="seekBar" min="0" max="100" value="0" aria-label="Seek progress" />
+      <div class="time-row">
+        <span id="currentTime">0:00</span>
+        <span id="durationTime">0:16</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Previous track" title="Previous">⏮</button>
+      <button type="button" class="ctrl-btn play-btn" id="playBtn" aria-label="Play or pause" title="Play / Pause">▶</button>
+      <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Next track" title="Next">⏭</button>
+    </div>
+
+    <div class="volume-row">
+      <span aria-hidden="true">🔊</span>
+      <input type="range" id="volumeBar" min="0" max="1" step="0.02" value="0.5" aria-label="Volume" />
+      <label class="upload-btn" for="audioUpload" title="Load your own MP3 or WAV files">+ Local Audio</label>
+      <input type="file" id="audioUpload" accept="audio/*" multiple hidden />
+    </div>
+
+    <div class="playlist" id="playlist" aria-label="Track playlist"></div>
+  </main>
+
+  <audio id="localAudio"></audio>
   <script src="script.js"></script>
 </body>
 </html>
